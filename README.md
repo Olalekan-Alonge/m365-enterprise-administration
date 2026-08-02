@@ -108,6 +108,28 @@ All scripts are **sanitized** (no tenant names, credentials, or license GUIDs) a
 - OneDrive external-sharing governance
 - Professional technical documentation with full screenshot evidence
 
+## Technologies
+
+| Category | Technologies Used |
+|----------|------------------|
+| **Administration** | Microsoft 365 Admin Center, Exchange Admin Center, SharePoint Admin Center |
+| **Identity & Licensing** | Microsoft Entra ID, Microsoft 365 license management |
+| **Workloads** | Exchange Online, SharePoint Online, OneDrive for Business, Microsoft 365 Apps for enterprise |
+| **Security** | Microsoft Defender for Office 365 (anti-malware policies), external-sharing governance |
+| **Automation** | PowerShell 7, Microsoft Graph PowerShell SDK, ExchangeOnlineManagement, Microsoft.Online.SharePoint.PowerShell |
+| **Endpoint** | Windows virtual machine (Office deployment and activation) |
+| **Documentation** | Markdown, Mermaid diagrams, SVG, Git & GitHub |
+
+## Lessons Learned
+
+- **Usage location must precede licensing.** License assignment fails unless the user's usage location is set first — a small detail that PowerShell surfaces immediately but the Admin Center handles silently.
+- **Shared mailboxes are permission-driven, not license-driven.** A shared mailbox consumes no license; access is controlled entirely through Full Access and Send As permissions, which makes it the right tool for team addresses.
+- **PowerShell scales where the portal doesn't.** Creating two users in the Admin Center is easy; creating two hundred is not. Scripting user creation and licensing turns a repetitive portal task into a repeatable, auditable process.
+- **Targeted release is change management in miniature.** Piloting Microsoft 365 updates with a small user group before organization-wide rollout mirrors how enterprises reduce the blast radius of change.
+- **Verify mail flow end-to-end, not just configuration.** A distribution list or shared mailbox that *looks* configured isn't proven until a test message lands in every member's inbox.
+- **Governance is a policy decision expressed as a setting.** Restricting OneDrive sharing to organization-only took one setting to apply — but it represents a data-protection decision that should be documented and justified, not just clicked.
+- **Screenshots turn work into evidence.** Documenting every step with captured output made the project reviewable, repeatable, and portfolio-ready — the same discipline enterprise runbooks demand.
+
 ## License
 
 Released under the [MIT License](LICENSE).
